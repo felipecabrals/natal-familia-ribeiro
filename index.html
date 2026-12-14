@@ -266,7 +266,7 @@ dialog input+label{margin-top:12px}dialog .erro{color:var(--red);margin:10px 0 0
   </section>
   <section id="gastos">
     <h2 class="section-title"><span class="num">3</span> Estimativa de gastos</h2>
-    <p style="color:var(--muted);margin-top:-6px">Preços de Palmas/TO levantados pela família. O total muda junto com as quantidades da lista.</p>
+    <p style="color:var(--muted);margin-top:-6px">Preços estimados no site do Me Conte, de até 5 dias antes da consulta (dezembro/2026), obtidos por meio de cupons fiscais inseridos pelos usuários de Palmas, Tocantins. O total muda junto com as quantidades da lista.</p>
     <div class="conta">
       <div class="stat larga"><span id="lTotal">Total estimado</span><strong id="total" aria-live="polite">–</strong></div>
       <div class="stat"><label for="adultos"><span>Adultos que dividem</span></label><div class="passo"><button type="button" id="menos" aria-label="Um adulto a menos">−</button><input id="adultos" type="number" inputmode="numeric" min="1" max="99"><button type="button" id="mais" aria-label="Um adulto a mais">+</button></div></div>
@@ -313,15 +313,15 @@ dialog input+label{margin-top:12px}dialog .erro{color:var(--red);margin:10px 0 0
 })();
 </script>
 <script>
-// Preços de Palmas/TO levantados pela família: [preço, unidade, tamanho da embalagem em kg ou litro]
+// Preços de Palmas/TO levantados pela família: [preço, unidade, tamanho da embalagem em kg, litro ou unidades]
 // Sem tamanho = vendido a granel. Com tamanho = conta embalagens inteiras.
 var PRECOS={
   h1:[5.99,'kg'],h21:[11.99,'kg'],h3:[5.99,'kg'],h4:[3.99,'kg'],h5:[14.99,'kg'],h19:[12.99,'kg'],h7:[24.90,'kg'],
   h8:[5.49,'un'],h20:[4.99,'un'],h22:[5.49,'un'],h11:[8.99,'un'],h12:[6.99,'kg'],h13:[12.59,'kg'],h14:[6.99,'kg'],
   h15:[4.49,'kg'],h23:[2.29,'kg'],h17:[6.99,'kg'],
-  a1:[19.99,'kg'],a3:[12.99,'kg'],a4:[49,'kg'],a5:[51.99,'kg'],a17:[15.90,'kg',.4],a9:[50,'kg'],a10:[25,'kg'],a12:[39.99,'kg'],a13:[15.90,'kg',.4],
-  f1:[43.80,'kg',1],f2:[16.99,'kg',.3],f4:[11.99,'kg',.1],f6:[43.80,'kg',1],f16:[43.80,'kg',1],f17:[44.90,'kg',1],f7:[19,'kg',.1],f8:[17.90,'kg',.5],f12:[5.89,'l',1],
-  m23:[36,'kg',5],m24:[11.99,'kg',1],m3:[4.29,'kg',.5],m5:[1.69,'kg',.5],m7:[5.79,'kg',1],m8:[15.49,'kg',.25],m9:[4.79,'kg',1],m27:[2.99,'kg',1],
+  a1:[19.99,'kg'],a3:[12.99,'kg'],a4:[49,'kg'],a5:[51.99,'kg'],a16:[16,'kg'],a11:[48,'kg'],a17:[15.90,'kg',.4],a9:[50,'kg'],a10:[25,'kg'],a12:[39.99,'kg'],a13:[15.90,'kg',.4],
+  f1:[43.80,'kg',1],f2:[16.99,'kg',.3],f3:[8.99,'kg',.12],f4:[11.99,'kg',.1],f11:[3.25,'un'],f18:[20,'un',30],f6:[43.80,'kg',1],f16:[43.80,'kg',1],f17:[44.90,'kg',1],f7:[19,'kg',.1],f8:[17.90,'kg',.5],f12:[5.89,'l',1],
+  m23:[36,'kg',5],m24:[11.99,'kg',1],m3:[4.29,'kg',.5],m5:[1.69,'kg',.5],m6:[7.79,'kg',1],m7:[5.79,'kg',1],m8:[15.49,'kg',.25],m9:[4.79,'kg',1],m27:[2.99,'kg',1],
   m10:[7.69,'un'],m28:[6.99,'un'],m12:[3.99,'un'],m13:[3.95,'un'],m14:[27.99,'un'],m15:[12.99,'un'],m29:[7.49,'kg',1],m30:[2.99,'kg',.1],m18:[17.49,'l',.9],m19:[4.79,'un'],
   p1:[7.99,'un'],s1:[7.98,'un'],s2:[7.98,'un'],s5:[21.99,'un'],
   d12:[18,'kg',5],d1:[4.59,'un'],d2:[4.49,'un'],d5:[3.85,'un'],d7:[7.99,'un']
@@ -345,11 +345,13 @@ function custo(id,texto){
     if(!emb){m=t.match(new RegExp('^\\s*'+N+'\\s*$'));return m?meio(m,1)*p[0]:null}
   }else if(/\d\s*(kg|g|ml|l|litros?|gramas?|quilos?)(?![a-zà-ú])/.test(t)&&!/^\s*\d+\s*[a-zà-ú.]+\s+de\s/.test(t))return null;
   m=t.match(new RegExp(N));if(!m)return null;
-  return Math.ceil(meio(m,1)*(/d[úu]zia/.test(t)?12:1))*p[0];
+  q=meio(m,1)*(/d[úu]zia/.test(t)?12:1);
+  if(p[1]==='un'&&emb&&!/cartela|bandeja/.test(t))q/=emb;
+  return Math.ceil(q-1e-9)*p[0];
 }
 function precoUnidade(id){
   var p=PRECOS[id];if(!p)return '';
-  if(p[1]==='un')return reais(p[0])+' cada';
+  if(p[1]==='un')return reais(p[0])+(p[2]?' / '+p[2]+' un.':' cada');
   if(!p[2])return reais(p[0])+'/kg';
   var l=p[1]==='l';
   return reais(p[0])+' / '+(p[2]<1?p[2]*1000+(l?' ml':' g'):p[2]+(l?' L':' kg'));
