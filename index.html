@@ -62,6 +62,26 @@ main{max-width:1120px}
 .btn{background:var(--red)}.btn.secondary{background:#e7efe7;color:var(--green);border:1px solid #d1dfd2}
 .footer{color:#75694f}
 @media print{body{background:#fff}header{background:linear-gradient(125deg,#0d422d,#17633f 52%,#8b202b)!important;border-bottom:4px solid var(--gold)}.day,.category,.stat{box-shadow:none}}
+
+/* Edição compartilhada */
+.editbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid #e7dcc5;border-radius:14px;padding:13px 16px}
+.editbar p{margin:0;flex:1 1 220px}.editbar .btn{flex:0 0 auto}
+.link{background:none;border:0;padding:4px;font:inherit;color:var(--red);text-decoration:underline;cursor:pointer}
+.items .qty{flex:0 0 auto;max-width:55%;white-space:normal;text-align:right;overflow-wrap:anywhere}
+button.qty{font:inherit;font-weight:700;color:var(--green);background:var(--green2);border:1px solid #bcd3c1;border-radius:8px;padding:3px 9px;min-height:34px;cursor:pointer}
+button.qty:after{content:' ✎';color:var(--red)}
+.items li.mudou label:after{content:'editado por ' attr(data-por);display:block;font-size:.78rem;color:var(--muted)}
+dialog{border:0;border-radius:16px;padding:22px;width:min(92vw,400px);color:var(--ink);background:var(--paper);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,40,30,.55)}
+dialog h3{margin:0 0 6px;color:var(--green);font-family:Georgia,serif}dialog p{margin:0 0 14px;color:var(--muted)}
+dialog label{display:block;font-weight:700;margin-bottom:5px}
+dialog input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #cdbf9f;border-radius:9px;background:#fff;color:var(--ink)}
+dialog .erro{color:var(--red);margin:10px 0 0;min-height:1.5em}dialog .actions{margin:10px 0 0}
+.hist{list-style:none;margin:0;padding:6px 18px;background:var(--paper);border:1px solid #e7dcc5;border-radius:15px}
+.hist li{padding:11px 0;border-bottom:1px dashed #eee5d4;overflow-wrap:anywhere}.hist li:last-child{border-bottom:0}
+.hist small{display:block;color:var(--muted)}.hist del{color:#87928b}
+[hidden]{display:none!important}
+@media print{.editbar,.historico{display:none}button.qty{border:0;background:none;padding:0;min-height:0}button.qty:after,.items li.mudou label:after{content:none}}
 </style>
 </head>
 <body>
@@ -110,7 +130,8 @@ main{max-width:1120px}
     <h2 class="section-title"><span class="num">2</span> Lista de compras por setor do supermercado</h2>
     <p style="color:var(--muted);margin-top:-6px">Marque os produtos conforme forem colocados no carrinho. As quantidades são estimativas para o cardápio planejado.</p>
     <div class="actions"><button class="btn secondary" id="limpar">Limpar marcações</button><button class="btn" onclick="window.print()">Imprimir lista</button></div>
-    <div class="shopping">
+    <div class="editbar"><p id="quem">Para mudar as quantidades, informe seu nome.</p><button class="btn" id="editar" type="button">Editar quantidades</button></div>
+    <div class="shopping" style="margin-top:14px">
       <article class="category"><h3>Hortifruti</h3><small>Frutas, verduras, legumes e temperos</small><ul class="items">
         <li><input type="checkbox" id="h1"><label for="h1">Batata</label><span class="qty">3 kg</span></li>
         <li><input type="checkbox" id="h21"><label for="h21">Mandioca (escondidinho e churrasco)</label><span class="qty">10 kg</span></li>
@@ -231,8 +252,16 @@ main{max-width:1120px}
       </ul></article>
     </div>
   </section>
+  <section class="historico">
+    <h2 class="section-title"><span class="num">3</span> Histórico de edições</h2>
+    <p style="color:var(--muted);margin-top:-6px" id="histInfo" role="status">Carregando histórico…</p>
+    <ul class="hist" id="hist" hidden></ul>
+    <div class="actions"><button class="btn secondary" id="histMais" type="button" hidden>Ver histórico completo</button></div>
+  </section>
   <p class="footer">Planejamento-base para 30 pessoas. Confira tamanhos das receitas, estoque da casa e preferências do grupo antes da compra final.</p>
 </main>
+<dialog id="dNome"><form method="dialog"><h3>Quem está editando?</h3><p>Seu nome aparece no histórico para todo mundo.</p><label for="iNome">Seu nome</label><input id="iNome" maxlength="30" autocomplete="given-name"><p class="erro" role="alert"></p><div class="actions"><button class="btn secondary" type="button" data-fechar>Cancelar</button><button class="btn">Continuar</button></div></form></dialog>
+<dialog id="dQtd"><form method="dialog"><h3 id="qItem"></h3><p id="qAtual"></p><label for="iQtd">Nova quantidade</label><input id="iQtd" maxlength="40" autocomplete="off"><p class="erro" role="alert"></p><div class="actions"><button class="btn secondary" type="button" data-fechar>Cancelar</button><button class="btn">Salvar</button></div></form></dialog>
 <script>
 (function(){
   var KEY='natal-familia-ribeiro:lista';
@@ -253,6 +282,114 @@ main{max-width:1120px}
     if(!boxes.some(function(b){return b.checked})||!confirm('Limpar todas as marcações da lista?'))return;
     boxes.forEach(function(b){b.checked=false});save();
   });
+})();
+</script>
+<script>
+// Edição compartilhada: quantidades e histórico no Firebase Realtime Database (regras em database.rules.json)
+(function(){
+  var BANCO='https://natal-familia-ribeiro-default-rtdb.firebaseio.com/natal2026.json';
+  var KEY='natal-familia-ribeiro:nome';
+  var $=function(id){return document.getElementById(id)};
+  var dados={}, editando=false, tudo=false, conectado=false, nome='', atual=null, itens={};
+  try{nome=localStorage.getItem(KEY)||''}catch(e){}
+  document.querySelectorAll('.items li').forEach(function(li){
+    var q=li.querySelector('.qty'), l=li.querySelector('label');
+    itens[li.querySelector('input').id]={li:li,label:l,nome:l.textContent,padrao:q.textContent};
+  });
+  function valor(id){var q=(dados.quantidades||{})[id];return q?q.valor:itens[id].padrao}
+  function limpa(s){return s.replace(/\s+/g,' ').trim()}
+
+  function desenha(){
+    Object.keys(itens).forEach(function(id){
+      var it=itens[id], q=it.li.querySelector('.qty'), d=(dados.quantidades||{})[id], tag=editando?'BUTTON':'SPAN';
+      if(q.tagName!==tag){
+        var n=document.createElement(tag);n.className='qty';
+        if(editando){n.type='button';n.addEventListener('click',function(){abreQtd(id)})}
+        q.replaceWith(n);q=n;
+      }
+      q.textContent=valor(id);
+      if(editando)q.setAttribute('aria-label','Mudar quantidade de '+it.nome+': '+valor(id));
+      it.li.classList.toggle('mudou',!!d);
+      if(d)it.label.setAttribute('data-por',d.por);
+    });
+    $('editar').textContent=editando?'Concluir edição':'Editar quantidades';
+    var p=$('quem');p.textContent='';
+    if(editando){
+      p.append('Editando como ');var b=document.createElement('strong');b.textContent=nome;p.append(b,'. Toque em uma quantidade para mudar. ');
+      var t=document.createElement('button');t.type='button';t.className='link';t.textContent='Trocar nome';t.onclick=abreNome;p.append(t);
+    }else p.textContent=nome?'Olá, '+nome+'! Toque em editar para mudar as quantidades.':'Para mudar as quantidades, informe seu nome.';
+    historico();
+  }
+  function historico(){
+    var h=dados.historico||{}, l=Object.keys(h).map(function(k){return h[k]}).sort(function(a,b){return b.em-a.em});
+    var ul=$('hist');ul.textContent='';
+    (tudo?l:l.slice(0,15)).forEach(function(e){
+      var li=document.createElement('li'),b=document.createElement('strong'),i=document.createElement('strong'),de=document.createElement('del'),pa=document.createElement('strong'),s=document.createElement('small');
+      b.textContent=e.por;i.textContent=e.nome;de.textContent=e.de;pa.textContent=e.para;pa.className='qty';pa.style.whiteSpace='normal';
+      s.textContent=new Date(e.em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+      li.append(b,' mudou ',i,' de ',de,' para ',pa,s);ul.append(li);
+    });
+    ul.hidden=!l.length;$('histMais').hidden=tudo||l.length<=15;
+    if(conectado)$('histInfo').textContent=l.length?(l.length===1?'1 edição feita':l.length+' edições feitas')+'. Todo mundo pode ver.':'Nenhuma edição ainda.';
+  }
+
+  function abre(d,campo){d.querySelector('.erro').textContent='';d.showModal();campo.focus();campo.select()}
+  function abreNome(){$('iNome').value=nome;abre($('dNome'),$('iNome'))}
+  function abreQtd(id){
+    atual={id:id,de:valor(id)};
+    $('qItem').textContent=itens[id].nome;$('qAtual').textContent='Quantidade atual: '+atual.de;
+    $('iQtd').value=atual.de;abre($('dQtd'),$('iQtd'));
+  }
+  document.querySelectorAll('[data-fechar]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+  $('editar').onclick=function(){
+    if(editando){editando=false;desenha()}
+    else if(nome){editando=true;desenha()}
+    else abreNome();
+  };
+  $('histMais').onclick=function(){tudo=true;historico()};
+  $('dNome').querySelector('form').onsubmit=function(e){
+    e.preventDefault();
+    var n=limpa($('iNome').value);
+    if(n.length<2){this.querySelector('.erro').textContent='Digite seu nome.';return}
+    nome=n;try{localStorage.setItem(KEY,n)}catch(x){}
+    editando=true;$('dNome').close();desenha();
+  };
+  $('dQtd').querySelector('form').onsubmit=async function(e){
+    e.preventDefault();
+    var erro=this.querySelector('.erro'), bt=this.querySelector('.btn:not(.secondary)'), para=limpa($('iQtd').value), a=atual;
+    if(!para){erro.textContent='Digite a quantidade.';return}
+    if(para===a.de){$('dQtd').close();return}
+    if(!conectado){erro.textContent='Sem conexão com a lista. Tente de novo em instantes.';return}
+    var hid=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10).padEnd(8,'0'), agora={'.sv':'timestamp'}, up={};
+    up['quantidades/'+a.id]={valor:para,por:nome,em:agora,h:hid};
+    up['historico/'+hid]={item:a.id,nome:itens[a.id].nome,de:a.de,para:para,por:nome,em:agora};
+    bt.disabled=true;erro.textContent='Salvando…';
+    try{
+      var r=await fetch(BANCO,{method:'PATCH',body:JSON.stringify(up)});
+      if(r.ok){$('dQtd').close();return}
+      if(valor(a.id)!==a.de){
+        erro.textContent='Alguém mudou este item antes de você. Agora está em '+valor(a.id)+'. Confira e salve de novo.';
+        a.de=valor(a.id);$('qAtual').textContent='Quantidade atual: '+a.de;
+      }else erro.textContent='Não foi possível salvar. Tente de novo.';
+    }catch(x){erro.textContent='Sem internet. Nada foi salvo; tente de novo.'}
+    finally{bt.disabled=false}
+  };
+
+  function aplica(caminho,v){
+    var p=caminho.split('/').filter(Boolean);
+    if(!p.length){dados=v||{};return}
+    var o=dados;p.slice(0,-1).forEach(function(k){o=o[k]=o[k]||{}});
+    if(v===null)delete o[p[p.length-1]];else o[p[p.length-1]]=v;
+  }
+  function conecta(){
+    var es=new EventSource(BANCO);
+    function falhou(){conectado=false;$('histInfo').textContent='Sem conexão com o histórico. Tentando de novo…'}
+    es.addEventListener('put',function(e){var m=JSON.parse(e.data);aplica(m.path,m.data);conectado=true;desenha()});
+    es.addEventListener('patch',function(e){var m=JSON.parse(e.data);Object.keys(m.data).forEach(function(k){aplica(m.path+'/'+k,m.data[k])});desenha()});
+    es.addEventListener('cancel',function(){es.close();falhou();setTimeout(conecta,15000)});
+    es.onerror=function(){falhou();if(es.readyState===2)setTimeout(conecta,15000)};
+  }
+  desenha();conecta();
 })();
 </script>
 </body>
