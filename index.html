@@ -69,6 +69,17 @@ main{max-width:1120px}
 .link{background:none;border:0;padding:4px;font:inherit;color:var(--red);text-decoration:underline;cursor:pointer}
 .items .qty{flex:0 0 auto;max-width:55%;white-space:normal;text-align:right;overflow-wrap:anywhere}
 button.qty{font:inherit;font-weight:700;color:var(--green);background:var(--green2);border:1px solid #bcd3c1;border-radius:8px;padding:3px 9px;min-height:34px;cursor:pointer}
+.custo{display:block;font-size:.8rem;color:var(--muted);font-weight:400}.custo b{color:var(--ink)}
+.conta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.conta .stat strong{font-size:1.55rem}
+.passo{display:flex;justify-content:center;gap:8px;margin:2px 0}
+.passo button{width:44px;height:44px;border:1px solid #bcd3c1;border-radius:10px;background:var(--green2);color:var(--green);font:700 1.4rem/1 system-ui;cursor:pointer}
+.passo input{width:74px;height:44px;text-align:center;font:700 1.3rem/1 system-ui;color:var(--red);border:1px solid #cdbf9f;border-radius:10px;background:#fff;-moz-appearance:textfield}
+.passo input::-webkit-inner-spin-button{appearance:none;margin:0}
+.setores{list-style:none;margin:14px 0 0;padding:8px 18px;background:var(--paper);border:1px solid #e7dcc5;border-radius:15px}
+.setores li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #eee5d4}.setores li:last-child{border-bottom:0}
+.faltam{margin-top:14px;background:#fbf3dc;border-left:4px solid var(--gold);border-radius:8px;padding:12px 15px;color:#67542d}.faltam summary{cursor:pointer;font-weight:700}.faltam p{margin:8px 0 0}
+@media(max-width:700px){.conta{grid-template-columns:repeat(2,minmax(0,1fr))}.conta .larga{grid-column:1/-1}.conta .stat{padding:14px 8px}.conta .stat strong{font-size:1.4rem}.passo{gap:4px}.passo button{width:42px}.passo input{width:52px}}
+@media(max-width:350px){.conta{grid-template-columns:minmax(0,1fr)}}
 .add{display:block;width:100%;margin-top:12px;padding:10px;font:inherit;font-weight:700;color:var(--green);background:none;border:1px dashed #9dbfa6;border-radius:9px;cursor:pointer}
 button.qty:after{content:' ✎';color:var(--red)}
 .items li.mudou label:after{content:'editado por ' attr(data-por);display:block;font-size:.78rem;color:var(--muted)}
@@ -253,8 +264,20 @@ dialog input+label{margin-top:12px}dialog .erro{color:var(--red);margin:10px 0 0
       </ul></article>
     </div>
   </section>
+  <section id="gastos">
+    <h2 class="section-title"><span class="num">3</span> Estimativa de gastos</h2>
+    <p style="color:var(--muted);margin-top:-6px">Preços de Palmas/TO levantados pela família. O total muda junto com as quantidades da lista.</p>
+    <div class="conta">
+      <div class="stat larga"><span id="lTotal">Total estimado</span><strong id="total" aria-live="polite">–</strong></div>
+      <div class="stat"><label for="adultos"><span>Adultos que dividem</span></label><div class="passo"><button type="button" id="menos" aria-label="Um adulto a menos">−</button><input id="adultos" type="number" inputmode="numeric" min="1" max="99"><button type="button" id="mais" aria-label="Um adulto a mais">+</button></div></div>
+      <div class="stat"><span>Valor por adulto</span><strong id="porAdulto" aria-live="polite">–</strong></div>
+    </div>
+    <div class="actions" style="margin:12px 0 0;align-items:center"><span id="adInfo" role="status" style="color:var(--muted);flex:1"></span><button class="btn" id="adSalvar" type="button" hidden>Salvar para todos</button></div>
+    <ul class="setores" id="setores"></ul>
+    <details class="faltam" id="faltam"><summary></summary><p></p></details>
+  </section>
   <section class="historico">
-    <h2 class="section-title"><span class="num">3</span> Histórico de edições</h2>
+    <h2 class="section-title"><span class="num">4</span> Histórico de edições</h2>
     <p style="color:var(--muted);margin-top:-6px" id="histInfo" role="status">Carregando histórico…</p>
     <ul class="hist" id="hist" hidden></ul>
     <div class="actions"><button class="btn secondary" id="histMais" type="button" hidden>Ver histórico completo</button></div>
@@ -288,6 +311,49 @@ dialog input+label{margin-top:12px}dialog .erro{color:var(--red);margin:10px 0 0
     ids=[];save();boxes().forEach(function(b){b.checked=false});
   });
 })();
+</script>
+<script>
+// Preços de Palmas/TO levantados pela família: [preço, unidade, tamanho da embalagem em kg ou litro]
+// Sem tamanho = vendido a granel. Com tamanho = conta embalagens inteiras.
+var PRECOS={
+  h1:[5.99,'kg'],h21:[11.99,'kg'],h3:[5.99,'kg'],h4:[3.99,'kg'],h5:[14.99,'kg'],h19:[12.99,'kg'],h7:[24.90,'kg'],
+  h8:[5.49,'un'],h20:[4.99,'un'],h22:[5.49,'un'],h11:[8.99,'un'],h12:[6.99,'kg'],h13:[12.59,'kg'],h14:[6.99,'kg'],
+  h15:[4.49,'kg'],h23:[2.29,'kg'],h17:[6.99,'kg'],
+  a1:[19.99,'kg'],a3:[12.99,'kg'],a4:[49,'kg'],a5:[51.99,'kg'],a17:[15.90,'kg',.4],a9:[50,'kg'],a10:[25,'kg'],a12:[39.99,'kg'],a13:[15.90,'kg',.4],
+  f1:[43.80,'kg',1],f2:[16.99,'kg',.3],f4:[11.99,'kg',.1],f6:[43.80,'kg',1],f16:[43.80,'kg',1],f17:[44.90,'kg',1],f7:[19,'kg',.1],f8:[17.90,'kg',.5],f12:[5.89,'l',1],
+  m23:[36,'kg',5],m24:[11.99,'kg',1],m3:[4.29,'kg',.5],m5:[1.69,'kg',.5],m7:[5.79,'kg',1],m8:[15.49,'kg',.25],m9:[4.79,'kg',1],m27:[2.99,'kg',1],
+  m10:[7.69,'un'],m28:[6.99,'un'],m12:[3.99,'un'],m13:[3.95,'un'],m14:[27.99,'un'],m15:[12.99,'un'],m29:[7.49,'kg',1],m30:[2.99,'kg',.1],m18:[17.49,'l',.9],m19:[4.79,'un'],
+  p1:[7.99,'un'],s1:[7.98,'un'],s2:[7.98,'un'],s5:[21.99,'un'],
+  d12:[18,'kg',5],d1:[4.59,'un'],d2:[4.49,'un'],d5:[3.85,'un'],d7:[7.99,'un']
+};
+function reais(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+// Entende "3 kg", "500 g", "1 un. · 7–8 kg" (usa o meio da faixa), "3 sachês de 10 g", "2 pacotes"
+function custo(id,texto){
+  var p=PRECOS[id];if(!p)return null;
+  var t=texto.toLowerCase().replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1').replace(/(\d),(?=\d)/g,'$1.');
+  var N='(\\d+(?:\\.\\d+)?)(?:\\s*(?:–|-|a|até)\\s*(\\d+(?:\\.\\d+)?))?';
+  function meio(m,i){var a=+m[i],b=m[i+1]?+m[i+1]:a;return (a+b)/2}
+  var m, q=null, emb=p[2];
+  if(p[1]!=='un'){
+    var U=p[1]==='kg'?'(kg|kilos?|quilos?|gramas?|grs?|g)':'(litros?|lts?|l|ml)';
+    m=t.match(new RegExp(N+'\\s*'+U+'(?![a-zà-ú])'));
+    if(m){
+      q=meio(m,1);if(/^(g|ml)/.test(m[3]))q/=1000;
+      var v=t.slice(0,m.index).match(/(\d+(?:\.\d+)?)\s*[a-zà-ú.]+\s+de\s*$/);if(v)q*=+v[1];
+      return emb?Math.ceil(q/emb-1e-9)*p[0]:q*p[0];
+    }
+    if(!emb){m=t.match(new RegExp('^\\s*'+N+'\\s*$'));return m?meio(m,1)*p[0]:null}
+  }else if(/\d\s*(kg|g|ml|l|litros?|gramas?|quilos?)(?![a-zà-ú])/.test(t)&&!/^\s*\d+\s*[a-zà-ú.]+\s+de\s/.test(t))return null;
+  m=t.match(new RegExp(N));if(!m)return null;
+  return Math.ceil(meio(m,1)*(/d[úu]zia/.test(t)?12:1))*p[0];
+}
+function precoUnidade(id){
+  var p=PRECOS[id];if(!p)return '';
+  if(p[1]==='un')return reais(p[0])+' cada';
+  if(!p[2])return reais(p[0])+'/kg';
+  var l=p[1]==='l';
+  return reais(p[0])+' / '+(p[2]<1?p[2]*1000+(l?' ml':' g'):p[2]+(l?' L':' kg'));
+}
 </script>
 <script>
 // Edição compartilhada: quantidades e histórico no Firebase Realtime Database (regras em database.rules.json)
@@ -324,6 +390,54 @@ dialog input+label{margin-top:12px}dialog .erro{color:var(--red);margin:10px 0 0
   function valor(id){var q=(dados.quantidades||{})[id];return q?q.valor:itens[id].padrao}
   function limpa(s){return s.replace(/\s+/g,' ').trim()}
 
+  // Adultos: cada um simula à vontade; "Salvar para todos" grava em z1
+  var simulado=null;
+  function adultosSalvo(){var q=(dados.quantidades||{}).z1;return q&&parseInt(q.valor,10)||30}
+  function mostraConta(){
+    var total=0, falta=[], soma={};
+    Object.keys(itens).forEach(function(id){
+      var it=itens[id], c=it.li.querySelector('.custo');
+      if(some(id)||id==='s6')return;
+      var v=custo(id,valor(id)), s=id.charAt(0);
+      if(v!==null){total+=v;soma[s]=(soma[s]||0)+v}
+      else falta.push(it.nome+(PRECOS[id]?' (falta a quantidade)':''));
+      if(PRECOS[id]){
+        if(!c){c=document.createElement('span');c.className='custo';it.label.append(c)}
+        c.textContent=precoUnidade(id);
+        if(v!==null){var b=document.createElement('b');b.textContent=reais(v);c.append(' · ',b)}
+      }
+    });
+    var salvo=adultosSalvo(), n=simulado===null?salvo:simulado, definido=!!(dados.quantidades||{}).z1;
+    $('total').textContent=reais(total);
+    $('porAdulto').textContent=n>0?reais(Math.ceil(total/n*100)/100):'–';
+    if(document.activeElement!==$('adultos')||simulado===null)$('adultos').value=n;
+    var mudou=simulado!==null&&simulado>0&&(simulado!==salvo||!definido);
+    $('adSalvar').hidden=!mudou;
+    $('adInfo').textContent=mudou?'Simulação só neste aparelho.':definido?'Número de adultos definido por '+dados.quantidades.z1.por+'.':'Ajuste para o número de adultos. Por enquanto, a conta usa 30.';
+    var ul=$('setores');ul.textContent='';
+    Object.keys(setores).filter(function(s){return soma[s]}).sort(function(a,b){return soma[b]-soma[a]}).forEach(function(s){
+      var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('strong');
+      a.textContent=setores[s].nome;b.textContent=reais(soma[s]);li.append(a,b);ul.append(li);
+    });
+    $('faltam').hidden=!falta.length;
+    $('faltam').querySelector('summary').textContent=falta.length+(falta.length===1?' item ainda fora da conta':' itens ainda fora da conta');
+    $('faltam').querySelector('p').textContent='O gasto real será maior que o total. Faltam: '+falta.join('; ')+'.';
+  }
+  function simula(n){simulado=Math.min(99,Math.max(1,n));$('adultos').value=simulado;mostraConta()}
+  $('menos').onclick=function(){simula((simulado||adultosSalvo())-1)};
+  $('mais').onclick=function(){simula((simulado||adultosSalvo())+1)};
+  $('adultos').oninput=function(){var n=parseInt(this.value,10);simulado=n>0?Math.min(99,n):0;mostraConta()};
+  $('adultos').onblur=function(){if(!simulado)simulado=null;mostraConta()};
+  $('adSalvar').onclick=async function(){
+    if(!nome){abreNome();return}
+    var q=(dados.quantidades||{}).z1, n=simulado;this.disabled=true;
+    try{
+      if(!conectado||!(await grava('z1','Número de adultos',q?q.valor:'30',String(n))).ok)throw 0;
+      simulado=null;aplica('/quantidades/z1',{valor:String(n),por:nome});mostraConta();
+    }catch(x){$('adInfo').textContent='Não foi possível salvar. Tente de novo.'}
+    this.disabled=false;
+  };
+
   function desenha(){
     criaNovos();
     Object.keys(setores).forEach(function(s){setores[s].botao.hidden=!editando});
@@ -346,6 +460,7 @@ dialog input+label{margin-top:12px}dialog .erro{color:var(--red);margin:10px 0 0
       p.append('Editando como ');var b=document.createElement('strong');b.textContent=nome;p.append(b,'. Toque em uma quantidade para mudar ou adicione itens no fim de cada setor. ');
       var t=document.createElement('button');t.type='button';t.className='link';t.textContent='Trocar nome';t.onclick=abreNome;p.append(t);
     }else p.textContent=nome?'Olá, '+nome+'! Toque em editar para mudar quantidades ou adicionar itens.':'Para mudar quantidades ou adicionar itens, informe seu nome.';
+    mostraConta();
     historico();
   }
   function historico(){
