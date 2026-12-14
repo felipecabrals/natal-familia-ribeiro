@@ -103,7 +103,7 @@ main{max-width:1120px}
   <section>
     <h2 class="section-title"><span class="num">2</span> Lista de compras por setor do supermercado</h2>
     <p style="color:var(--muted);margin-top:-6px">Marque os produtos conforme forem colocados no carrinho. As quantidades são estimativas para o cardápio planejado.</p>
-    <div class="actions"><button class="btn secondary" onclick="document.querySelectorAll('.items input').forEach(x=>x.checked=false)">Limpar marcações</button><button class="btn" onclick="window.print()">Imprimir lista</button></div>
+    <div class="actions"><button class="btn secondary" id="limpar">Limpar marcações</button><button class="btn" onclick="window.print()">Imprimir lista</button></div>
     <div class="shopping">
       <article class="category"><h3>Hortifruti</h3><small>Frutas, verduras, legumes e temperos</small><ul class="items">
         <li><input type="checkbox" id="h1"><label for="h1">Batata</label><span class="qty">3 kg</span></li>
@@ -216,5 +216,27 @@ main{max-width:1120px}
   </section>
   <p class="footer">Planejamento-base para 30 pessoas. Confira tamanhos das receitas, estoque da casa e preferências do grupo antes da compra final.</p>
 </main>
+<script>
+(function(){
+  var KEY='natal-familia-ribeiro:lista';
+  var boxes=[].slice.call(document.querySelectorAll('.items input'));
+  function load(){
+    var ids=[];
+    try{ids=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+    boxes.forEach(function(b){b.checked=ids.indexOf(b.id)>-1});
+  }
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify(boxes.filter(function(b){return b.checked}).map(function(b){return b.id})))}catch(e){}
+  }
+  load();
+  window.addEventListener('pageshow',load);
+  window.addEventListener('storage',function(e){if(e.key===KEY)load()});
+  boxes.forEach(function(b){b.addEventListener('change',save)});
+  document.getElementById('limpar').addEventListener('click',function(){
+    if(!boxes.some(function(b){return b.checked})||!confirm('Limpar todas as marcações da lista?'))return;
+    boxes.forEach(function(b){b.checked=false});save();
+  });
+})();
+</script>
 </body>
 </html>
