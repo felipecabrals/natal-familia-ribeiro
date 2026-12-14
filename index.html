@@ -284,7 +284,7 @@ dialog input+label{margin-top:12px}dialog .erro{color:var(--red);margin:10px 0 0
   </section>
   <p class="footer">Planejamento-base para 30 pessoas. Confira tamanhos das receitas, estoque da casa e preferências do grupo antes da compra final.</p>
 </main>
-<dialog id="dNome"><form method="dialog"><h3>Quem está editando?</h3><p>Seu nome aparece no histórico para todo mundo.</p><label for="iNome">Seu nome</label><input id="iNome" maxlength="30" autocomplete="given-name"><p class="erro" role="alert"></p><div class="actions"><button class="btn secondary" type="button" data-fechar>Cancelar</button><button class="btn">Continuar</button></div></form></dialog>
+<dialog id="dNome"><form method="dialog"><h3>Quem está editando?</h3><p>Seu nome aparece no histórico para todo mundo. Escreva certinho: depois não dá para trocar.</p><label for="iNome">Seu nome</label><input id="iNome" maxlength="30" autocomplete="given-name"><p class="erro" role="alert"></p><div class="actions"><button class="btn secondary" type="button" data-fechar>Cancelar</button><button class="btn">Continuar</button></div></form></dialog>
 <dialog id="dQtd"><form method="dialog"><h3 id="qItem"></h3><p id="qAtual"></p><label for="iQtd">Nova quantidade</label><input id="iQtd" maxlength="40" autocomplete="off"><p class="erro" role="alert"></p><button class="link" id="remover" type="button" hidden>Remover este item da lista</button><div class="actions"><button class="btn secondary" type="button" data-fechar>Cancelar</button><button class="btn">Salvar</button></div></form></dialog>
 <dialog id="dNovo"><form method="dialog"><h3>Adicionar item</h3><p id="nSetor"></p><label for="iNovo">Item</label><input id="iNovo" maxlength="60" autocomplete="off"><label for="iNovoQtd">Quantidade</label><input id="iNovoQtd" maxlength="40" autocomplete="off" placeholder="Ex.: 2 kg"><p class="erro" role="alert"></p><div class="actions"><button class="btn secondary" type="button" data-fechar>Cancelar</button><button class="btn">Adicionar</button></div></form></dialog>
 <script>
@@ -460,7 +460,6 @@ function precoUnidade(id){
     var p=$('quem');p.textContent='';
     if(editando){
       p.append('Editando como ');var b=document.createElement('strong');b.textContent=nome;p.append(b,'. Toque em uma quantidade para mudar ou adicione itens no fim de cada setor. ');
-      var t=document.createElement('button');t.type='button';t.className='link';t.textContent='Trocar nome';t.onclick=abreNome;p.append(t);
     }else p.textContent=nome?'Olá, '+nome+'! Toque em editar para mudar quantidades ou adicionar itens.':'Para mudar quantidades ou adicionar itens, informe seu nome.';
     mostraConta();
     historico();
@@ -482,7 +481,8 @@ function precoUnidade(id){
   }
 
   function abre(d,campo){d.querySelector('.erro').textContent='';d.showModal();campo.focus();campo.select()}
-  function abreNome(){$('iNome').value=nome;abre($('dNome'),$('iNome'))}
+  // O nome é definido uma única vez por aparelho
+  function abreNome(){if(nome)return;$('iNome').value='';abre($('dNome'),$('iNome'))}
   function abreQtd(id){
     atual={id:id,de:valor(id)};
     $('qItem').textContent=itens[id].nome;$('qAtual').textContent='Quantidade atual: '+atual.de;
@@ -500,7 +500,11 @@ function precoUnidade(id){
     e.preventDefault();
     var n=limpa($('iNome').value);
     if(n.length<2){this.querySelector('.erro').textContent='Digite seu nome.';return}
-    nome=n;try{localStorage.setItem(KEY,n)}catch(x){}
+    try{nome=localStorage.getItem(KEY)||nome}catch(x){}
+    if(!nome){
+      if(!confirm('Seu nome vai ficar como "'+n+'" e não dá para trocar depois. Está certo?'))return;
+      nome=n;try{localStorage.setItem(KEY,n)}catch(x){}
+    }
     editando=true;$('dNome').close();desenha();
   };
   $('dQtd').querySelector('form').onsubmit=async function(e){
