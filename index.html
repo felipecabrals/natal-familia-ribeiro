@@ -69,6 +69,7 @@ main{max-width:1120px}
 .link{background:none;border:0;padding:4px;font:inherit;color:var(--red);text-decoration:underline;cursor:pointer}
 .items .qty{flex:0 0 auto;max-width:55%;white-space:normal;text-align:right;overflow-wrap:anywhere}
 button.qty{font:inherit;font-weight:700;color:var(--green);background:var(--green2);border:1px solid #bcd3c1;border-radius:8px;padding:3px 9px;min-height:34px;cursor:pointer}
+.rec{display:block;font-size:.78rem;color:var(--muted);font-weight:400;line-height:1.35}
 .custo{display:block;font-size:.8rem;color:var(--muted);font-weight:400}.custo b{color:var(--ink)}
 .conta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.conta .stat strong{font-size:1.55rem}
 .passo{display:flex;justify-content:center;gap:8px;margin:2px 0}
@@ -106,7 +107,7 @@ dialog input+label{margin-top:12px}dialog .erro{color:var(--red);margin:10px 0 0
   <div class="intro">
     <div class="stat"><strong>30 pessoas</strong><span>Grupo previsto</span></div>
     <div class="stat"><strong>24–27/12</strong><span>Período da estadia</span></div>
-    <div class="stat"><strong>3 cafés</strong><span>Manhãs de 25, 26 e 27/12</span></div>
+    <div class="stat"><strong>2 cafés</strong><span>Manhãs de 25 e 26/12</span></div>
   </div>
 
   <section>
@@ -114,134 +115,144 @@ dialog input+label{margin-top:12px}dialog .erro{color:var(--red);margin:10px 0 0
     <div class="day-grid">
       <article class="day">
         <h3>Quinta-feira · 24/12 <span class="tag">Ceia de Natal</span></h3>
-        <div class="meal"><strong>Jantar — Ceia</strong><p>2 tábuas de frios e frutas; pernil assado; peru pequeno; coxa e sobrecoxa; escondidinho de carne de sol; farofa; arroz branco; arroz com brócolis; salpicão; salada tropical; 3 pudins e 1 mousse.</p></div>
-        <div class="note">Café da manhã e almoço de quinta-feira não foram incluídos, considerando a chegada e a organização da casa.</div>
+        <div class="meal"><strong>Almoço — galinhada</strong><p>Galinhada com coxa e sobrecoxa, pé de galinha, milho e cenoura.</p></div>
+        <div class="meal"><strong>Jantar — Ceia</strong><p>Leitoa assada; frango com batatas; arroz; farofa de banana com bacon e calabresa; salpicão; salada tropical; tábua de frios e frutas; 3 pudins, mousse de maracujá e mousse de limão.</p></div>
       </article>
       <article class="day">
         <h3>Sexta-feira · 25/12</h3>
-        <div class="meal"><strong>Café da manhã</strong><p>Pão de forma, cuscuz de milho, tapioca, queijo fatiado, manteiga, requeijão, café, leite, açúcar e frutas. Presunto fatiado também pode ser servido.</p></div>
-        <div class="meal"><strong>Almoço — reaproveitamento da ceia</strong><p>Carnes reservadas da ceia, arroz, farofa, salpicão e saladas. Completar os acompanhamentos se necessário.</p></div>
+        <div class="meal"><strong>Café da manhã</strong><p>Bolo de milho. Demais itens a definir.</p></div>
+        <div class="meal"><strong>Almoço — sobras da ceia e churrasco</strong><p>Churrasco acompanhado das sobras da ceia.</p></div>
         <div class="meal"><strong>Jantar — pizza artesanal</strong><p>Sabores: calabresa, frango com catupiry, frango com bacon, portuguesa e mussarela.</p></div>
       </article>
       <article class="day">
         <h3>Sábado · 26/12</h3>
-        <div class="meal"><strong>Café da manhã</strong><p>Pão de forma, cuscuz de milho, tapioca, queijo fatiado, manteiga, requeijão, café, leite, açúcar e frutas.</p></div>
-        <div class="meal"><strong>Almoço — churrasco</strong><p>Carnes variadas para churrasco, arroz branco, mandioca cozida, vinagrete e farofa. Feijão tropeiro opcional.</p></div>
-        <div class="meal"><strong>Jantar — macarronada</strong><p>Macarronada à bolonhesa com carne moída, molho de tomate e queijo ralado.</p></div>
+        <div class="meal"><strong>Café da manhã</strong><p>Itens a definir.</p></div>
+        <div class="meal"><strong>Almoço — feijoada</strong><p>Feijoada com pé de porco, carne de sol, costela defumada e calabresa.</p></div>
+        <div class="meal"><strong>Jantar — macarronada</strong><p>Espaguete com molho de tomate, bacon e calabresa, e molho branco com mussarela e parmesão.</p></div>
       </article>
       <article class="day">
         <h3>Domingo · 27/12</h3>
-        <div class="meal"><strong>Café da manhã</strong><p>Pão de forma, cuscuz de milho, tapioca, queijo fatiado, manteiga, requeijão, café, leite, açúcar e frutas.</p></div>
-        <div class="meal"><strong>Almoço antes do retorno — feijoada</strong><p>Feijoada com carnes suínas, arroz branco, couve refogada, farofa e laranja fatiada. Vinagrete opcional. Servir cedo para facilitar a viagem.</p></div>
+        <div class="meal"><strong>Dia livre</strong><p>Sem cardápio previsto.</p></div>
       </article>
     </div>
-    <div class="note"><strong>Planejamento:</strong> as quantidades da lista são estimativas iniciais para 30 pessoas. O almoço do dia 25 aproveita parte da ceia; reserve porções antes de servir na noite do dia 24.</div>
+    <div class="note"><strong>Planejamento:</strong> as quantidades da lista vêm das receitas de cada prato. O almoço do dia 25 aproveita as sobras da ceia; reserve porções antes de servir na noite do dia 24.</div>
   </section>
 
   <section>
     <h2 class="section-title"><span class="num">2</span> Lista de compras por setor do supermercado</h2>
-    <p style="color:var(--muted);margin-top:-6px">Marque os produtos conforme forem colocados no carrinho. As quantidades são estimativas para o cardápio planejado.</p>
+    <p style="color:var(--muted);margin-top:-6px">Marque os produtos conforme forem colocados no carrinho. As quantidades somam as receitas de cada prato; embaixo de cada item aparece onde ele é usado.</p>
     <div class="actions"><button class="btn secondary" id="limpar">Limpar marcações</button><button class="btn" onclick="window.print()">Imprimir lista</button></div>
     <div class="editbar"><p id="quem">Para mudar quantidades ou adicionar itens, informe seu nome.</p><button class="btn" id="editar" type="button">Editar lista</button></div>
     <div class="shopping" style="margin-top:14px">
       <article class="category"><h3>Hortifruti</h3><small>Frutas, verduras, legumes e temperos</small><ul class="items">
-        <li><input type="checkbox" id="h1"><label for="h1">Batata</label><span class="qty">3 kg</span></li>
-        <li><input type="checkbox" id="h21"><label for="h21">Mandioca (escondidinho e churrasco)</label><span class="qty">10 kg</span></li>
-        <li><input type="checkbox" id="h3"><label for="h3">Brócolis</label><span class="qty">2 kg</span></li>
-        <li><input type="checkbox" id="h4"><label for="h4">Cenoura</label><span class="qty">3 kg</span></li>
-        <li><input type="checkbox" id="h5"><label for="h5">Tomate (saladas, vinagrete e pizza)</label><span class="qty">5 kg</span></li>
-        <li><input type="checkbox" id="h19"><label for="h19">Cebola</label><span class="qty">3,5 kg</span></li>
-        <li><input type="checkbox" id="h7"><label for="h7">Alho</label><span class="qty">500 g</span></li>
-        <li><input type="checkbox" id="h8"><label for="h8">Alface para saladas</label><span class="qty">3 pés</span></li>
-        <li><input type="checkbox" id="h20"><label for="h20">Cheiro-verde</label><span class="qty">3 maços</span></li>
-        <li><input type="checkbox" id="h22"><label for="h22">Couve para a feijoada</label><span class="qty">6 maços</span></li>
-        <li><input type="checkbox" id="h11"><label for="h11">Abacaxi</label><span class="qty">2 un.</span></li>
-        <li><input type="checkbox" id="h12"><label for="h12">Maçã</label><span class="qty">2 kg</span></li>
-        <li><input type="checkbox" id="h13"><label for="h13">Uva</label><span class="qty">2 kg</span></li>
-        <li><input type="checkbox" id="h14"><label for="h14">Banana</label><span class="qty">3 kg</span></li>
-        <li><input type="checkbox" id="h15"><label for="h15">Melancia</label><span class="qty">2 kg</span></li>
-        <li><input type="checkbox" id="h23"><label for="h23">Laranja (cafés e feijoada)</label><span class="qty">4 kg</span></li>
-        <li><input type="checkbox" id="h17"><label for="h17">Limão</label><span class="qty">1 kg</span></li>
-        <li><input type="checkbox" id="h18"><label for="h18">Frutas extras para as tábuas</label><span class="qty">2 kg</span></li>
+        <li><input type="checkbox" id="h100"><label for="h100"><span class="nome">Cebola</span><small class="rec">Leitoa 4 un. · Salada 2 un. · Farofa 3 un. · Macarronada 2 un. + 500 g · Feijoada 4 un. · Galinhada 1 kg</small></label><span class="qty">4 kg</span></li>
+        <li><input type="checkbox" id="h101"><label for="h101"><span class="nome">Cebola roxa</span><small class="rec">Pizza</small></label><span class="qty">1 kg</span></li>
+        <li><input type="checkbox" id="h102"><label for="h102"><span class="nome">Alho</span><small class="rec">Leitoa 2 · Farofa 2 · Macarronada 1 + 4 dentes · Feijoada 3 · Galinhada 3 (cabeças)</small></label><span class="qty">12 cabeças (≈ 600 g)</span></li>
+        <li><input type="checkbox" id="h103"><label for="h103"><span class="nome">Alho para o arroz da ceia</span><small class="rec">Arroz</small></label><span class="qty">4 cabeças · já garantido ✅</span></li>
+        <li><input type="checkbox" id="h104"><label for="h104"><span class="nome">Pimenta-de-cheiro</span><small class="rec">Leitoa</small></label><span class="qty">5 un.</span></li>
+        <li><input type="checkbox" id="h105"><label for="h105"><span class="nome">Cheiro-verde</span><small class="rec">Leitoa 1 · Farofa 1 · Salpicão 1 · Feijoada 3</small></label><span class="qty">6 maços</span></li>
+        <li><input type="checkbox" id="h106"><label for="h106"><span class="nome">Batata</span><small class="rec">Frango com batatas 2 kg · Salpicão 6 un.</small></label><span class="qty">3,2 kg</span></li>
+        <li><input type="checkbox" id="h107"><label for="h107"><span class="nome">Cenoura</span><small class="rec">Salada 2 un. · Salpicão 800 g · Galinhada 1 kg</small></label><span class="qty">2,1 kg</span></li>
+        <li><input type="checkbox" id="h108"><label for="h108"><span class="nome">Tomate</span><small class="rec">Pizza</small></label><span class="qty">500 g</span></li>
+        <li><input type="checkbox" id="h109"><label for="h109"><span class="nome">Tomate-cereja</span><small class="rec">Salada 200 g · Frios 1 kg</small></label><span class="qty">1,2 kg</span></li>
+        <li><input type="checkbox" id="h110"><label for="h110"><span class="nome">Alface</span><small class="rec">Salada tropical</small></label><span class="qty">1 pé</span></li>
+        <li><input type="checkbox" id="h111"><label for="h111"><span class="nome">Rúcula</span><small class="rec">Salada tropical</small></label><span class="qty">1 maço</span></li>
+        <li><input type="checkbox" id="h112"><label for="h112"><span class="nome">Brócolis</span><small class="rec">Salada tropical</small></label><span class="qty">1 un. (≈ 500 g)</span></li>
+        <li><input type="checkbox" id="h113"><label for="h113"><span class="nome">Limão</span><small class="rec">Salada 3 un. · Mousse de limão 1 kg · Galinhada 4 un.</small></label><span class="qty">1,5 kg</span></li>
+        <li><input type="checkbox" id="h114"><label for="h114"><span class="nome">Maracujá</span><small class="rec">Mousse de maracujá</small></label><span class="qty">8 un.</span></li>
+        <li><input type="checkbox" id="h115"><label for="h115"><span class="nome">Banana-da-terra (de fritar)</span><small class="rec">Farofa</small></label><span class="qty">5 un. (≈ 1 kg)</span></li>
+        <li><input type="checkbox" id="h116"><label for="h116"><span class="nome">Morango</span><small class="rec">Salada 1 · Frios 3 · Frutas 2</small></label><span class="qty">6 bandejas</span></li>
+        <li><input type="checkbox" id="h117"><label for="h117"><span class="nome">Uva verde</span><small class="rec">Frios 2 · Frutas 2</small></label><span class="qty">4 caixinhas</span></li>
+        <li><input type="checkbox" id="h118"><label for="h118"><span class="nome">Uva vermelha</span><small class="rec">Frutas</small></label><span class="qty">2 caixinhas</span></li>
+        <li><input type="checkbox" id="h119"><label for="h119"><span class="nome">Manga</span><small class="rec">Salada tropical</small></label><span class="qty">1 un.</span></li>
+        <li><input type="checkbox" id="h120"><label for="h120"><span class="nome">Maçã</span><small class="rec">Frutas 3 · Salpicão 6</small></label><span class="qty">9 un. (≈ 1,4 kg)</span></li>
+        <li><input type="checkbox" id="h121"><label for="h121"><span class="nome">Abacaxi</span><small class="rec">Frutas</small></label><span class="qty">2 un.</span></li>
+        <li><input type="checkbox" id="h122"><label for="h122"><span class="nome">Melancia</span><small class="rec">Frutas</small></label><span class="qty">½ un.</span></li>
+        <li><input type="checkbox" id="h123"><label for="h123"><span class="nome">Melão</span><small class="rec">Frutas</small></label><span class="qty">1 un.</span></li>
+        <li><input type="checkbox" id="h124"><label for="h124"><span class="nome">Mamão</span><small class="rec">Frutas</small></label><span class="qty">1 un.</span></li>
+        <li><input type="checkbox" id="h125"><label for="h125"><span class="nome">Kiwi</span><small class="rec">Frutas</small></label><span class="qty">5 un.</span></li>
+        <li><input type="checkbox" id="h126"><label for="h126"><span class="nome">Pêssego</span><small class="rec">Frutas</small></label><span class="qty">5 un.</span></li>
+        <li><input type="checkbox" id="h127"><label for="h127"><span class="nome">Ameixa fresca</span><small class="rec">Frutas</small></label><span class="qty">5 un.</span></li>
+        <li><input type="checkbox" id="h128"><label for="h128"><span class="nome">Laranja</span><small class="rec">Frutas</small></label><span class="qty">4 un. (≈ 1 kg)</span></li>
       </ul></article>
 
       <article class="category"><h3>Açougue e aves</h3><small>Carnes para ceia e refeições</small><ul class="items">
-        <li><input type="checkbox" id="a1"><label for="a1">Pernil</label><span class="qty">1 un. · 7–8 kg</span></li>
-        <li><input type="checkbox" id="a2"><label for="a2">Peru pequeno</label><span class="qty">1 un. · 4–5 kg</span></li>
-        <li><input type="checkbox" id="a3"><label for="a3">Coxa e sobrecoxa</label><span class="qty">7 kg</span></li>
-        <li><input type="checkbox" id="a4"><label for="a4">Carne de sol para escondidinho</label><span class="qty">3 kg</span></li>
-        <li><input type="checkbox" id="a5"><label for="a5">Carne moída para macarronada</label><span class="qty">3 kg</span></li>
-        <li><input type="checkbox" id="a16"><label for="a16">Peito de frango para pizza</label><span class="qty">2 kg</span></li>
-        <li><input type="checkbox" id="a17"><label for="a17">Linguiça calabresa para pizza</label><span class="qty">1 kg</span></li>
-        <li><input type="checkbox" id="a9"><label for="a9">Carnes para churrasco (bovina, linguiça e frango)</label><span class="qty">10–12 kg</span></li>
-        <li><input type="checkbox" id="a10"><label for="a10">Bacon (pizza, feijoada e tropeiro)</label><span class="qty">2 kg</span></li>
-        <li><input type="checkbox" id="a11"><label for="a11">Carne-seca para feijoada</label><span class="qty">1,5 kg</span></li>
-        <li><input type="checkbox" id="a12"><label for="a12">Costelinha suína para feijoada</label><span class="qty">2 kg</span></li>
-        <li><input type="checkbox" id="a13"><label for="a13">Linguiça calabresa para feijoada</label><span class="qty">2 kg</span></li>
-        <li><input type="checkbox" id="a14"><label for="a14">Paio para feijoada</label><span class="qty">1 kg</span></li>
-        <li><input type="checkbox" id="a15"><label for="a15">Pé, orelha, rabo ou outras carnes suínas (opcional)</label><span class="qty">4 un. de cada</span></li>
+        <li><input type="checkbox" id="a100"><label for="a100"><span class="nome">Leitoa</span><small class="rec">Ceia (a receita só traz os temperos)</small></label><span class="qty">1 un.</span></li>
+        <li><input type="checkbox" id="a101"><label for="a101"><span class="nome">Coxa e sobrecoxa</span><small class="rec">Frango com batatas 5 kg · Galinhada 7 kg</small></label><span class="qty">12 kg</span></li>
+        <li><input type="checkbox" id="a102"><label for="a102"><span class="nome">Pé de galinha</span><small class="rec">Galinhada</small></label><span class="qty">1 kg</span></li>
+        <li><input type="checkbox" id="a103"><label for="a103"><span class="nome">Peito de frango sem osso</span><small class="rec">Salpicão 2 peitos (≈ 1 kg) · Pizza 3 kg</small></label><span class="qty">4 kg</span></li>
+        <li><input type="checkbox" id="a104"><label for="a104"><span class="nome">Carnes para churrasco (bovina, linguiça e frango)</span><small class="rec">Churrasco do dia 25</small></label><span class="qty">10–12 kg</span></li>
+        <li><input type="checkbox" id="a105"><label for="a105"><span class="nome">Bacon</span><small class="rec">Farofa 500 g · Pizza 700 g fatiado · Macarronada 1 kg em cubos</small></label><span class="qty">2,2 kg</span></li>
+        <li><input type="checkbox" id="a106"><label for="a106"><span class="nome">Calabresa fatiada</span><small class="rec">Pizza</small></label><span class="qty">1,5 kg</span></li>
+        <li><input type="checkbox" id="a107"><label for="a107"><span class="nome">Calabresa</span><small class="rec">Macarronada</small></label><span class="qty">1 kg</span></li>
+        <li><input type="checkbox" id="a108"><label for="a108"><span class="nome">Calabresa em gomos</span><small class="rec">Farofa 2 · Feijoada 10</small></label><span class="qty">12 un.</span></li>
+        <li><input type="checkbox" id="a109"><label for="a109"><span class="nome">Pé de porco</span><small class="rec">Feijoada</small></label><span class="qty">5 kg</span></li>
+        <li><input type="checkbox" id="a110"><label for="a110"><span class="nome">Carne de sol</span><small class="rec">Feijoada</small></label><span class="qty">1 kg</span></li>
+        <li><input type="checkbox" id="a111"><label for="a111"><span class="nome">Costela de porco defumada</span><small class="rec">Feijoada</small></label><span class="qty">1 kg</span></li>
       </ul></article>
 
-      <article class="category"><h3>Frios e laticínios</h3><small>Tábuas, café da manhã e preparações</small><ul class="items">
-        <li><input type="checkbox" id="f1"><label for="f1">Queijo para tábuas e preparações</label><span class="qty">2 kg</span></li>
-        <li><input type="checkbox" id="f2"><label for="f2">Queijo fatiado para cafés</label><span class="qty">2,5 kg</span></li>
-        <li><input type="checkbox" id="f3"><label for="f3">Presunto fatiado (cafés e pizza portuguesa)</label><span class="qty">1,5 kg</span></li>
-        <li><input type="checkbox" id="f4"><label for="f4">Salame e outros embutidos para tábuas</label><span class="qty">1,2 kg</span></li>
-        <li><input type="checkbox" id="f15"><label for="f15">Azeitonas (tábuas e pizza)</label><span class="qty">800 g</span></li>
-        <li><input type="checkbox" id="f6"><label for="f6">Mussarela adicional para receitas</label><span class="qty">2 kg</span></li>
-        <li><input type="checkbox" id="f16"><label for="f16">Mussarela para pizza</label><span class="qty">3 kg</span></li>
-        <li><input type="checkbox" id="f17"><label for="f17">Catupiry para pizza</label><span class="qty">800 g</span></li>
-        <li><input type="checkbox" id="f7"><label for="f7">Queijo parmesão ralado</label><span class="qty">500 g</span></li>
-        <li><input type="checkbox" id="f8"><label for="f8">Manteiga</label><span class="qty">2 kg</span></li>
-        <li><input type="checkbox" id="f9"><label for="f9">Requeijão</label><span class="qty">1 kg</span></li>
-        <li><input type="checkbox" id="f10"><label for="f10">Maionese</label><span class="qty">3 kg</span></li>
-        <li><input type="checkbox" id="f11"><label for="f11">Creme de leite</label><span class="qty">8 caixas</span></li>
-        <li><input type="checkbox" id="f12"><label for="f12">Leite</label><span class="qty">12 litros</span></li>
-        <li><input type="checkbox" id="f18"><label for="f18">Ovos (inclui pizza portuguesa e tropeiro opcional)</label><span class="qty">5 dúzias</span></li>
+      <article class="category"><h3>Frios e laticínios</h3><small>Tábua de frios, queijos, leite e ovos</small><ul class="items">
+        <li><input type="checkbox" id="f100"><label for="f100"><span class="nome">Mussarela em barra</span><small class="rec">Frios 500 g · Pizza 5 kg · Macarronada 500 g</small></label><span class="qty">6 kg</span></li>
+        <li><input type="checkbox" id="f101"><label for="f101"><span class="nome">Presunto</span><small class="rec">Frios 300 g fatiado · Salpicão 500 g picado · Pizza 400 g</small></label><span class="qty">1,2 kg</span></li>
+        <li><input type="checkbox" id="f102"><label for="f102"><span class="nome">Salame fatiado</span><small class="rec">Frios</small></label><span class="qty">800 g</span></li>
+        <li><input type="checkbox" id="f103"><label for="f103"><span class="nome">Provolone fatiado</span><small class="rec">Frios</small></label><span class="qty">500 g</span></li>
+        <li><input type="checkbox" id="f104"><label for="f104"><span class="nome">Queijo brie</span><small class="rec">Frios</small></label><span class="qty">100 g</span></li>
+        <li><input type="checkbox" id="f105"><label for="f105"><span class="nome">Requeijão para pizza</span><small class="rec">Pizza</small></label><span class="qty">1 kg</span></li>
+        <li><input type="checkbox" id="f106"><label for="f106"><span class="nome">Queijo parmesão ralado</span><small class="rec">Macarronada</small></label><span class="qty">200 g</span></li>
+        <li><input type="checkbox" id="f107"><label for="f107"><span class="nome">Queijo para o bolo</span><small class="rec">Bolo de milho</small></label><span class="qty">50 g</span></li>
+        <li><input type="checkbox" id="f108"><label for="f108"><span class="nome">Ovos de codorna</span><small class="rec">Frios</small></label><span class="qty">2 cartelas</span></li>
+        <li><input type="checkbox" id="f109"><label for="f109"><span class="nome">Azeitona verde sem caroço</span><small class="rec">Frios 1 vidro grande · Pizza 1 pote</small></label><span class="qty">2 vidros</span></li>
+        <li><input type="checkbox" id="f110"><label for="f110"><span class="nome">Maionese</span><small class="rec">Frango com batatas 1 pequena · Salpicão 1 grande</small></label><span class="qty">1 grande + 1 pequena</span></li>
+        <li><input type="checkbox" id="f111"><label for="f111"><span class="nome">Manteiga</span><small class="rec">Farofa 200 g · Macarronada 200 g</small></label><span class="qty">400 g</span></li>
+        <li><input type="checkbox" id="f112"><label for="f112"><span class="nome">Creme de leite</span><small class="rec">Mousse de maracujá 2 · Mousse de limão 2 · Salpicão 2 · Macarronada 4</small></label><span class="qty">10 caixinhas</span></li>
+        <li><input type="checkbox" id="f113"><label for="f113"><span class="nome">Leite</span><small class="rec">Pudins 1 L · Macarronada 3 L · Bolo 1 lata</small></label><span class="qty">4,5 litros</span></li>
+        <li><input type="checkbox" id="f114"><label for="f114"><span class="nome">Ovos</span><small class="rec">Pudins 9 · Pizza 5 · Bolo 3</small></label><span class="qty">17 un.</span></li>
       </ul></article>
 
-      <article class="category"><h3>Mercearia, grãos e temperos</h3><small>Arroz, massas, farofa, molhos e básicos</small><ul class="items">
-        <li><input type="checkbox" id="m23"><label for="m23">Arroz (ceia, churrasco e feijoada)</label><span class="qty">10 kg</span></li>
-        <li><input type="checkbox" id="m24"><label for="m24">Feijão-preto para feijoada</label><span class="qty">3 kg</span></li>
-        <li><input type="checkbox" id="m25"><label for="m25">Feijão para tropeiro (opcional)</label><span class="qty">1,5 kg</span></li>
-        <li><input type="checkbox" id="m3"><label for="m3">Macarrão</label><span class="qty">3 kg</span></li>
-        <li><input type="checkbox" id="m4"><label for="m4">Farinha de mandioca para farofa</label><span class="qty">2 kg</span></li>
-        <li><input type="checkbox" id="m26"><label for="m26">Farinha de mandioca para tropeiro (opcional)</label><span class="qty">1 kg</span></li>
-        <li><input type="checkbox" id="m5"><label for="m5">Flocão de milho para cuscuz</label><span class="qty">3 kg</span></li>
-        <li><input type="checkbox" id="m6"><label for="m6">Goma de tapioca</label><span class="qty">3 kg</span></li>
-        <li><input type="checkbox" id="m7"><label for="m7">Açúcar</label><span class="qty">3 kg</span></li>
-        <li><input type="checkbox" id="m8"><label for="m8">Café</label><span class="qty">1 kg</span></li>
-        <li><input type="checkbox" id="m9"><label for="m9">Sal</label><span class="qty">2 kg</span></li>
-        <li><input type="checkbox" id="m27"><label for="m27">Sal grosso para churrasco</label><span class="qty">1 kg</span></li>
-        <li><input type="checkbox" id="m10"><label for="m10">Batata palha (opcional)</label><span class="qty">2 pacotes</span></li>
-        <li><input type="checkbox" id="m28"><label for="m28">Molho de tomate (macarronada e pizza)</label><span class="qty">10 sachês</span></li>
-        <li><input type="checkbox" id="m12"><label for="m12">Milho verde</label><span class="qty">4 latas</span></li>
-        <li><input type="checkbox" id="m13"><label for="m13">Ervilha</label><span class="qty">2 latas</span></li>
-        <li><input type="checkbox" id="m14"><label for="m14">Palmito</label><span class="qty">1 vidro</span></li>
-        <li><input type="checkbox" id="m15"><label for="m15">Uva-passa (opcional)</label><span class="qty">1 pacote</span></li>
-        <li><input type="checkbox" id="m29"><label for="m29">Farinha de trigo (receitas e massa de pizza)</label><span class="qty">5 kg</span></li>
-        <li><input type="checkbox" id="m30"><label for="m30">Fermento biológico seco para pizza</label><span class="qty">3 sachês de 10 g</span></li>
-        <li><input type="checkbox" id="m31"><label for="m31">Orégano</label><span class="qty">1 pacote</span></li>
-        <li><input type="checkbox" id="m17"><label for="m17">Farinha de rosca</label><span class="qty">1 pacote</span></li>
-        <li><input type="checkbox" id="m18"><label for="m18">Óleo e azeite</label><span class="qty">a conferir</span></li>
-        <li><input type="checkbox" id="m19"><label for="m19">Vinagre</label><span class="qty">1 frasco</span></li>
-        <li><input type="checkbox" id="m20"><label for="m20">Ketchup e mostarda</label><span class="qty">1 de cada</span></li>
-        <li><input type="checkbox" id="m21"><label for="m21">Temperos secos, páprica e pimenta-do-reino</label><span class="qty">a conferir</span></li>
-        <li><input type="checkbox" id="m22"><label for="m22">Caldo ou tempero para carnes</label><span class="qty">a conferir</span></li>
+      <article class="category"><h3>Mercearia, grãos e temperos</h3><small>Arroz, massas, molhos, temperos e básicos</small><ul class="items">
+        <li><input type="checkbox" id="m100"><label for="m100"><span class="nome">Arroz</span><small class="rec">Galinhada</small></label><span class="qty">3 kg</span></li>
+        <li><input type="checkbox" id="m101"><label for="m101"><span class="nome">Arroz da ceia</span><small class="rec">Arroz</small></label><span class="qty">2 kg · já garantido ✅</span></li>
+        <li><input type="checkbox" id="m102"><label for="m102"><span class="nome">Óleo</span><small class="rec">Galinhada 1 L · Bolo 1 xícara</small></label><span class="qty">2 garrafas de 900 ml</span></li>
+        <li><input type="checkbox" id="m103"><label for="m103"><span class="nome">Óleo do arroz da ceia</span><small class="rec">Arroz</small></label><span class="qty">1 garrafa · já garantido ✅</span></li>
+        <li><input type="checkbox" id="m104"><label for="m104"><span class="nome">Azeite de oliva</span><small class="rec">Salada 1 pequeno · Pizza 500 ml · Macarronada 100 ml</small></label><span class="qty">1 garrafa de 500 ml + 1 pequena</span></li>
+        <li><input type="checkbox" id="m105"><label for="m105"><span class="nome">Farinha de mandioca</span><small class="rec">Farofa (comprar na feira)</small></label><span class="qty">1 kg</span></li>
+        <li><input type="checkbox" id="m106"><label for="m106"><span class="nome">Farinha de trigo sem fermento</span><small class="rec">Pizza</small></label><span class="qty">4 kg</span></li>
+        <li><input type="checkbox" id="m107"><label for="m107"><span class="nome">Fermento biológico seco</span><small class="rec">Pizza</small></label><span class="qty">50 g</span></li>
+        <li><input type="checkbox" id="m108"><label for="m108"><span class="nome">Molho de tomate</span><small class="rec">Pizza 2 kg · Macarronada 1,5 kg</small></label><span class="qty">3,5 kg</span></li>
+        <li><input type="checkbox" id="m109"><label for="m109"><span class="nome">Macarrão espaguete</span><small class="rec">Macarronada</small></label><span class="qty">3 kg</span></li>
+        <li><input type="checkbox" id="m110"><label for="m110"><span class="nome">Feijão-preto</span><small class="rec">Feijoada (1,5 pacote)</small></label><span class="qty">1,5 kg</span></li>
+        <li><input type="checkbox" id="m111"><label for="m111"><span class="nome">Milho verde</span><small class="rec">Galinhada 4 · Pizza 2 · Salpicão 2 · Bolo 1</small></label><span class="qty">9 latas</span></li>
+        <li><input type="checkbox" id="m112"><label for="m112"><span class="nome">Palmito</span><small class="rec">Salada tropical</small></label><span class="qty">1 vidro</span></li>
+        <li><input type="checkbox" id="m113"><label for="m113"><span class="nome">Uva-passa</span><small class="rec">Salpicão</small></label><span class="qty">400 g</span></li>
+        <li><input type="checkbox" id="m114"><label for="m114"><span class="nome">Batata palha</span><small class="rec">Salpicão</small></label><span class="qty">400 g</span></li>
+        <li><input type="checkbox" id="m115"><label for="m115"><span class="nome">Ketchup</span><small class="rec">Macarronada</small></label><span class="qty">1 pequeno</span></li>
+        <li><input type="checkbox" id="m116"><label for="m116"><span class="nome">Mostarda</span><small class="rec">Frango com batatas 1 · Macarronada 1</small></label><span class="qty">2 pequenas</span></li>
+        <li><input type="checkbox" id="m117"><label for="m117"><span class="nome">Vinagre</span><small class="rec">Frango com batatas</small></label><span class="qty">1 frasco</span></li>
+        <li><input type="checkbox" id="m118"><label for="m118"><span class="nome">Chimichurri</span><small class="rec">Frango com batatas</small></label><span class="qty">1 un.</span></li>
+        <li><input type="checkbox" id="m119"><label for="m119"><span class="nome">Colorau</span><small class="rec">Frango com batatas 1 pacote · Galinhada 1 pote pequeno</small></label><span class="qty">2 un.</span></li>
+        <li><input type="checkbox" id="m120"><label for="m120"><span class="nome">Pimenta-do-reino</span><small class="rec">Frango com batatas 1 · Macarronada 1</small></label><span class="qty">2 pacotes</span></li>
+        <li><input type="checkbox" id="m121"><label for="m121"><span class="nome">Orégano</span><small class="rec">Salada 1 · Frios 1 · Pizza 1 · Macarronada 1</small></label><span class="qty">4 pacotes</span></li>
+        <li><input type="checkbox" id="m122"><label for="m122"><span class="nome">Molho shoyu</span><small class="rec">Galinhada</small></label><span class="qty">1 pote pequeno</span></li>
+        <li><input type="checkbox" id="m123"><label for="m123"><span class="nome">Folhas de louro</span><small class="rec">Feijoada</small></label><span class="qty">1 pacote</span></li>
+        <li><input type="checkbox" id="m124"><label for="m124"><span class="nome">Noz-moscada</span><small class="rec">Macarronada</small></label><span class="qty">1 un.</span></li>
+        <li><input type="checkbox" id="m125"><label for="m125"><span class="nome">Amido de milho</span><small class="rec">Macarronada</small></label><span class="qty">1 caixa</span></li>
+        <li><input type="checkbox" id="m126"><label for="m126"><span class="nome">Nozes</span><small class="rec">Frios</small></label><span class="qty">100 g</span></li>
+        <li><input type="checkbox" id="m127"><label for="m127"><span class="nome">Damasco seco</span><small class="rec">Frios</small></label><span class="qty">100 g</span></li>
+        <li><input type="checkbox" id="m128"><label for="m128"><span class="nome">Ameixa seca</span><small class="rec">Frios</small></label><span class="qty">200 g</span></li>
+        <li><input type="checkbox" id="m129"><label for="m129"><span class="nome">Flocão de milho</span><small class="rec">Bolo de milho (1 lata)</small></label><span class="qty">500 g</span></li>
+        <li><input type="checkbox" id="m130"><label for="m130"><span class="nome">Açúcar</span><small class="rec">Bolo 1 xícara · calda dos pudins</small></label><span class="qty">1 kg</span></li>
+        <li><input type="checkbox" id="m131"><label for="m131"><span class="nome">Coco ralado em flocos</span><small class="rec">Bolo de milho</small></label><span class="qty">1 pacote</span></li>
+        <li><input type="checkbox" id="m132"><label for="m132"><span class="nome">Sal grosso</span><small class="rec">Churrasco</small></label><span class="qty">1 kg</span></li>
+        <li><input type="checkbox" id="m133"><label for="m133"><span class="nome">Sal</span><small class="rec">Uso geral</small></label><span class="qty">1 kg</span></li>
       </ul></article>
 
-      <article class="category"><h3>Padaria</h3><small>Café da manhã e refeições rápidas</small><ul class="items">
-        <li><input type="checkbox" id="p1"><label for="p1">Pão de forma</label><span class="qty">10 pacotes</span></li>
-        <li><input type="checkbox" id="p3"><label for="p3">Torradas ou biscoitos para café</label><span class="qty">6 pacotes</span></li>
+      <article class="category"><h3>Padaria</h3><small>Tábua de frios e cafés da manhã</small><ul class="items">
+        <li><input type="checkbox" id="p100"><label for="p100"><span class="nome">Torradas</span><small class="rec">Frios</small></label><span class="qty">2 pacotes</span></li>
       </ul></article>
 
-      <article class="category"><h3>Sobremesas</h3><small>Conferir com as receitas escolhidas</small><ul class="items">
-        <li><input type="checkbox" id="s1"><label for="s1">Leite condensado para pudins</label><span class="qty">3 latas</span></li>
-        <li><input type="checkbox" id="s2"><label for="s2">Leite condensado para mousse</label><span class="qty">2 latas</span></li>
-        <li><input type="checkbox" id="s3"><label for="s3">Gelatina</label><span class="qty">1 pacote</span></li>
-        <li><input type="checkbox" id="s4"><label for="s4">Chocolate ou ingrediente principal da mousse</label><span class="qty">500 g</span></li>
-        <li><input type="checkbox" id="s5"><label for="s5">Leite de coco, se a receita utilizar</label><span class="qty">1 garrafa</span></li>
-        <li><input type="checkbox" id="s6"><label for="s6">Açúcar para calda de caramelo</label><span class="qty">já contabilizado</span></li>
+      <article class="category"><h3>Sobremesas</h3><small>Pudins e mousses</small><ul class="items">
+        <li><input type="checkbox" id="s100"><label for="s100"><span class="nome">Leite condensado</span><small class="rec">Pudins 3 · Mousse de maracujá 2 · Mousse de limão 2</small></label><span class="qty">7 latas</span></li>
+        <li><input type="checkbox" id="s101"><label for="s101"><span class="nome">Leite em pó (Ninho)</span><small class="rec">Mousse de maracujá 200 g · Mousse de limão 200 g</small></label><span class="qty">400 g</span></li>
       </ul></article>
 
       <article class="category"><h3>Bebidas</h3><small>Cada um leva a sua</small><div class="note" style="margin:0 0 10px"><strong>Cada um leva a sua bebida:</strong> refrigerante, suco, água e o que mais preferir. Na compra do grupo entra só o gelo.</div><ul class="items">
@@ -266,7 +277,7 @@ dialog input+label{margin-top:12px}dialog .erro{color:var(--red);margin:10px 0 0
   </section>
   <section id="gastos">
     <h2 class="section-title"><span class="num">3</span> Estimativa de gastos</h2>
-    <p style="color:var(--muted);margin-top:-6px">Preços estimados no site do Me Conte, de até 5 dias antes da consulta (dezembro/2026), obtidos por meio de cupons fiscais inseridos pelos usuários de Palmas, Tocantins. O total muda junto com as quantidades da lista.</p>
+    <p style="color:var(--muted);margin-top:-6px">Preços estimados no site do Me Conte, de até 5 dias antes da consulta (dezembro/2026), obtidos por meio de cupons fiscais inseridos pelos usuários de Palmas, Tocantins. O total muda junto com as quantidades da lista; itens marcados como “já garantido” ficam fora da conta.</p>
     <div class="conta">
       <div class="stat larga"><span id="lTotal">Total estimado</span><strong id="total" aria-live="polite">–</strong></div>
       <div class="stat"><label for="adultos"><span>Adultos que dividem</span></label><div class="passo"><button type="button" id="menos" aria-label="Um adulto a menos">−</button><input id="adultos" type="number" inputmode="numeric" min="1" max="99"><button type="button" id="mais" aria-label="Um adulto a mais">+</button></div></div>
@@ -316,14 +327,7 @@ dialog input+label{margin-top:12px}dialog .erro{color:var(--red);margin:10px 0 0
 // Preços de Palmas/TO levantados pela família: [preço, unidade, tamanho da embalagem em kg, litro ou unidades]
 // Sem tamanho = vendido a granel. Com tamanho = conta embalagens inteiras.
 var PRECOS={
-  h1:[5.99,'kg'],h21:[11.99,'kg'],h3:[5.99,'kg'],h4:[3.99,'kg'],h5:[14.99,'kg'],h19:[12.99,'kg'],h7:[24.90,'kg'],
-  h8:[5.49,'un'],h20:[4.99,'un'],h22:[5.49,'un'],h11:[8.99,'un'],h12:[6.99,'kg'],h13:[12.59,'kg'],h14:[6.99,'kg'],
-  h15:[4.49,'kg'],h23:[2.29,'kg'],h17:[6.99,'kg'],
-  a1:[19.99,'kg'],a3:[12.99,'kg'],a4:[49,'kg'],a5:[51.99,'kg'],a16:[16,'kg'],a11:[48,'kg'],a17:[15.90,'kg',.4],a9:[50,'kg'],a10:[25,'kg'],a12:[39.99,'kg'],a13:[15.90,'kg',.4],
-  f1:[43.80,'kg',1],f2:[16.99,'kg',.3],f3:[8.99,'kg',.12],f4:[11.99,'kg',.1],f11:[3.25,'un'],f18:[20,'un',30],f6:[43.80,'kg',1],f16:[43.80,'kg',1],f17:[44.90,'kg',1],f7:[19,'kg',.1],f8:[17.90,'kg',.5],f12:[5.89,'l',1],
-  m23:[36,'kg',5],m24:[11.99,'kg',1],m3:[4.29,'kg',.5],m5:[1.69,'kg',.5],m6:[7.79,'kg',1],m7:[5.79,'kg',1],m8:[15.49,'kg',.25],m9:[4.79,'kg',1],m27:[2.99,'kg',1],
-  m10:[7.69,'un'],m28:[6.99,'un'],m12:[3.99,'un'],m13:[3.95,'un'],m14:[27.99,'un'],m15:[12.99,'un'],m29:[7.49,'kg',1],m30:[2.99,'kg',.1],m18:[17.49,'l',.9],m19:[4.79,'un'],
-  p1:[7.99,'un'],s1:[7.98,'un'],s2:[7.98,'un'],s5:[21.99,'un'],
+  h100:[12.99,'kg'],h102:[24.9,'kg'],h105:[4.99,'un'],h106:[5.99,'kg'],h107:[3.99,'kg'],h108:[14.99,'kg'],h110:[5.49,'un'],h112:[5.99,'kg'],h113:[6.99,'kg'],h115:[9.99,'kg'],h120:[6.99,'kg'],h121:[8.99,'un'],h128:[2.29,'kg'],a101:[12.99,'kg'],a103:[16,'kg'],a104:[50,'kg'],a105:[25,'kg'],a106:[15.9,'kg',0.4],a107:[15.9,'kg',0.4],a110:[49,'kg'],a111:[39.99,'kg'],f100:[43.8,'kg',1],f101:[8.99,'kg',0.12],f102:[11.99,'kg',0.1],f105:[44.9,'kg',1],f106:[19,'kg',0.1],f111:[17.9,'kg',0.5],f112:[3.25,'un'],f113:[5.89,'l',1],f114:[20,'un',30],m100:[36,'kg',5],m102:[17.49,'l',0.9],m106:[7.49,'kg',1],m107:[2.99,'kg',0.1],m108:[6.99,'kg',0.24],m109:[4.29,'kg',0.5],m110:[11.99,'kg',1],m111:[3.99,'un'],m112:[27.99,'un'],m113:[12.99,'kg',0.15],m117:[4.79,'un'],m129:[1.69,'kg',0.5],m130:[5.79,'kg',1],m132:[2.99,'kg',1],m133:[4.79,'kg',1],s100:[7.98,'un'],
   d12:[18,'kg',5],d1:[4.59,'un'],d2:[4.49,'un'],d5:[3.85,'un'],d7:[7.99,'un']
 };
 function reais(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
@@ -367,7 +371,7 @@ function precoUnidade(id){
   try{nome=localStorage.getItem(KEY)||''}catch(e){}
   document.querySelectorAll('.items li').forEach(function(li){
     var q=li.querySelector('.qty'), l=li.querySelector('label');
-    itens[li.querySelector('input').id]={li:li,label:l,nome:l.textContent,padrao:q.textContent};
+    itens[li.querySelector('input').id]={li:li,label:l,nome:(l.querySelector('.nome')||l).textContent,padrao:q.textContent};
   });
   // Itens adicionados pela página: letra do setor + número de 500 a 999; o nome vem do histórico.
   var setores={}, setorAtual='';
@@ -399,7 +403,8 @@ function precoUnidade(id){
     var total=0, falta=[], soma={};
     Object.keys(itens).forEach(function(id){
       var it=itens[id], c=it.li.querySelector('.custo');
-      if(some(id)||id==='s6')return;
+      if(some(id))return;
+      if(/garantid/i.test(valor(id))){if(c)c.remove();return}
       var v=custo(id,valor(id)), s=id.charAt(0);
       if(v!==null){total+=v;soma[s]=(soma[s]||0)+v}
       else falta.push(it.nome+(PRECOS[id]?' (falta a quantidade)':''));
